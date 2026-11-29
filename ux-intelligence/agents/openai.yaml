@@ -1,0 +1,4 @@
+interface:
+  display_name: "UX Intelligence"
+  short_description: "Plan, audit, and validate usable interface behavior"
+  default_prompt: "Use $ux-intelligence to review the primary user journey and prioritize observable usability improvements."

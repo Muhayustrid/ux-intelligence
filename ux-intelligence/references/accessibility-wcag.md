@@ -1,0 +1,15 @@
+# Accessibility checks for changed web interfaces
+
+Use WCAG 2.2 A and AA as a working target unless the project has a stronger requirement. Identify applicable success criteria and their exceptions. The Recommendation is normative. Understanding documents, APG examples, and this selection help implement and inspect it. A scoped check supports only its recorded findings. A conformance claim requires evaluating the full applicable scope, including complete processes. [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
+
+| Inspect | Practical probe | WCAG 2.2 criteria |
+| --- | --- | --- |
+| Semantics and names | Inspect headings, labels, table relationships, and computed control name, role, value, and state. Check icon-only controls and meaningful images. | 1.1.1, 1.3.1, 4.1.2 |
+| Keyboard and focus | Complete the task with Tab, Shift+Tab, activation keys, and the relevant widget keys. Look for traps and invisible indicators. A focused component must remain at least partly visible despite author-created content under 2.4.11. | 2.1.1, 2.1.2, 2.4.3, 2.4.7, 2.4.11. [Focus not obscured](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html) |
+| Color and contrast | Measure text against its actual background. Minimum ratios are 4.5:1 for normal text and 3:1 for large text, subject to exceptions. Inspect the 3:1 non-text requirement for visual information necessary to identify controls and states. Add a cue besides color. | 1.4.1, 1.4.3, 1.4.11 |
+| Pointer operation | Check actual target boxes. The AA minimum is 24 × 24 CSS pixels or a qualifying exception, including spacing, equivalent control, inline text, user-agent control, or essential presentation. For the spacing exception, use the specified 24 CSS-pixel diameter circle test. Provide a single-pointer alternative to dragging unless exempt. | 2.5.8, 2.5.7. [Target size and exceptions](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) |
+| Zoom and reflow | Test text resize to 200% and vertical-reading content at a width equivalent to 320 CSS pixels. Inspect exceptions for content requiring two-dimensional layout. | 1.4.4, 1.4.10. [Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) |
+| Input and recovery | Identify errors in text, associate labels and instructions, suggest a correction when available and appropriate, and inspect consequences of irreversible submissions. In a multi-step process check redundant entry and applicable exceptions. | 3.3.1–3.3.4, 3.3.7 |
+| Status and announcements | Inspect the accessibility tree and, where possible, listen to asynchronous status changes with a screen reader. Check announced result, timing, and duplicates without moving focus unnecessarily. | 4.1.3 |
+
+Automated checks can detect some markup, naming, and contrast problems. Manually exercise the interaction, inspect computed states, and name the browser, assistive technology, and scope actually used. If only screenshots or source are available, record which checks require a running interface. For a native application, inspect the platform’s accessibility APIs and conventions as well.
